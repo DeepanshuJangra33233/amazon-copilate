@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
+import { Amplify } from 'aws-amplify';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+
+import { amplifyConfig } from '@/lib/amplify-config';
+
+Amplify.configure(amplifyConfig, {
+  ssr: true,
+});
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
